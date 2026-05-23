@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.wrangler/
+
+# 実際の設定値が入るファイル (wrangler.sample.jsonc をコピーして使う)
+wrangler.jsonc
+packages/*/wrangler.jsonc
+
+# ローカル開発用の環境変数 (.dev.vars.sample をコピーして使う)
+.dev.vars
+packages/*/.dev.vars

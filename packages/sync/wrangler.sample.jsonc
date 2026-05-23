@@ -1,0 +1,39 @@
+{
+  "name": "opendata-sync",
+  "main": "src/index.js",
+  "compatibility_date": "2024-09-23",
+
+  // D1: adminと同じ database_id を設定
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "opendata-db",
+      "database_id": "YOUR_D1_DATABASE_ID"
+    }
+  ],
+
+  "r2_buckets": [
+    {
+      "binding": "R2",
+      "bucket_name": "opendata-data"
+    }
+  ],
+
+  // Cronトリガー設定:
+  //
+  // 【本番推奨】15分ごとにsync、日次でR2孤立ファイル削除:
+  //   "crons": ["*/15 * * * *", "0 3 * * *"]
+  //   ※ scheduledハンドラで "0 3 * * *" の場合のみ cleanup も実行される
+  //
+  // 【開発時】R2 Class A操作を抑えるため日次1本にまとめる:
+  //   "crons": ["0 3 * * *"]
+  //   ※ この場合 sync + cleanup が毎日3:00 UTC に同時実行される
+  "triggers": {
+    "crons": ["*/15 * * * *", "0 3 * * *"]
+  },
+
+  // SYNC_SECRET は Cloudflare Dashboard で Secret として設定すること
+  "vars": {
+    "PUBLIC_DOMAIN": "opendata.example.lg.jp"
+  }
+}

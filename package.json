@@ -1,0 +1,22 @@
+{
+  "name": "opendata-cms",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:admin": "npm -w packages/admin run dev",
+    "dev:public": "npm -w packages/public run dev",
+    "dev:sync": "npm -w packages/sync run dev",
+    "deploy:admin": "npm -w packages/admin run deploy",
+    "deploy:public": "npm -w packages/public run deploy",
+    "deploy:sync": "npm -w packages/sync run deploy",
+    "deploy": "npm run deploy:admin && npm run deploy:sync",
+    "deploy:all": "npm run deploy:admin && npm run deploy:sync",
+    "migrate": "wrangler d1 migrations apply opendata-db --remote --config packages/admin/wrangler.jsonc"
+  },
+  "devDependencies": {
+    "wrangler": "^3.80.0"
+  }
+}

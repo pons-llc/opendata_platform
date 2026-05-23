@@ -1,0 +1,8 @@
+# ローカル開発用の環境変数
+# このファイルを .dev.vars にコピーして値を書き換えること
+SUPABASE_URL=https://YOUR_PROJECT.supabase.co
+SUPABASE_ANON_KEY=your-anon-key
+SUPABASE_JWT_SECRET=your-jwt-secret-32chars-minimum
+SITE_NAME=○○市
+PUBLIC_DOMAIN=localhost:8787
+DEV_MODE=true

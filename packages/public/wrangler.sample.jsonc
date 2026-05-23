@@ -1,0 +1,21 @@
+{
+  "name": "opendata-public",
+  "main": "src/index.js",
+  "compatibility_date": "2024-09-23",
+
+  // R2ストレージのみバインド (D1には直接アクセスしない)
+  "r2_buckets": [
+    {
+      "binding": "R2",
+      "bucket_name": "opendata-data"
+    }
+  ],
+
+  "vars": {
+    "SITE_NAME": "○○市オープンデータポータル",
+    "CACHE_TTL": "900",  // 15分 (Syncワーカーと揃える)
+    "PUBLIC_DOMAIN": "opendata.example.lg.jp"  // Step 7 で設定する R2 カスタムドメイン
+  }
+
+  // 公開ページ: "routes": [{ "pattern": "opendata.example.lg.jp/*", "zone_name": "example.lg.jp" }]
+}

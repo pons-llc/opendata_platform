@@ -1,0 +1,4 @@
+# ローカル開発用の環境変数
+# このファイルを .dev.vars にコピーして値を書き換えること
+PUBLIC_DOMAIN=localhost:8787
+SYNC_SECRET=dev-sync-secret
