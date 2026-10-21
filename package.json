@@ -17,6 +17,6 @@
     "migrate": "wrangler d1 migrations apply opendata-db --remote --config packages/admin/wrangler.jsonc"
   },
   "devDependencies": {
-    "wrangler": "^3.80.0"
+    "wrangler": "^4.151.3"
   }
 }

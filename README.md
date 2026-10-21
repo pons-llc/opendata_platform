@@ -2,6 +2,8 @@
 
 Cloudflare Workers + D1 + R2 + Supabase Auth で構築した自治体向けオープンデータ管理システム。
 
+→ [画面イメージ](samples/画面イメージ.md)
+
 ## アーキテクチャ
 
 ```
